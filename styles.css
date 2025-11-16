@@ -1,0 +1,212 @@
+/* styles.css */
+:root {
+  --primary-color: #2e8b57;
+  --secondary-color: #f0f8ff;
+  --heading-color: #237e4c;
+  --subheading-color: #40a265;
+  --accent-color: #02aab0;
+  --text-color: #222;
+  --panel-color: #e3f9e5;
+  --warning: #fca311;
+  --danger: #d7263d;
+  --border-radius: 12px;
+  --spacing: 1rem;
+  --shadow-color: rgba(46,139,87,0.15);
+  --bold-border: 3px solid var(--primary-color);
+  --transition-speed: 0.3s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text-color);
+  background: linear-gradient(90deg, var(--secondary-color), #f8fffa 70%);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+header {
+  background: linear-gradient(90deg, var(--primary-color) 60%, var(--accent-color) 100%);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem var(--spacing);
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  box-shadow: 0 4px 8px var(--shadow-color);
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: var(--warning);
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+header nav ul {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing);
+}
+
+header nav a {
+  color: var(--heading-color);
+  background: #fff;
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 2px 6px var(--shadow-color);
+  transition: background var(--transition-speed), color var(--transition-speed);
+}
+
+header nav a:hover,
+header nav a:focus {
+  background: var(--accent-color);
+  color: #fff;
+  outline: none;
+}
+
+main {
+  display: grid;
+  gap: var(--spacing);
+  padding: var(--spacing) 2rem;
+  grid-template-columns: 1fr;
+}
+
+section {
+  background: var(--panel-color);
+  margin-bottom: var(--spacing);
+  padding: 2rem var(--spacing);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px var(--shadow-color);
+  border: 2px solid var(--primary-color);
+  transition: box-shadow var(--transition-speed), border-color var(--transition-speed);
+}
+
+section:hover, section:focus-within {
+  box-shadow: 0 8px 24px var(--accent-color);
+  border-color: var(--accent-color);
+  outline: none;
+}
+
+section > h2 {
+  color: var(--heading-color);
+  font-weight: 800;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  border-bottom: 4px solid var(--accent-color);
+  padding-bottom: 0.5rem;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing);
+}
+
+.service {
+  padding: var(--spacing);
+  border: 2px solid var(--subheading-color);
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 10px var(--shadow-color);
+  background: linear-gradient(135deg, #aaf1c4 0%, #9ad0ec 100%);
+  color: var(--heading-color);
+  font-weight: 600;
+  text-align: center;
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.service:hover, .service:focus {
+  transform: scale(1.06);
+  box-shadow: 0 10px 40px var(--accent-color);
+  outline: none;
+}
+
+.flowchart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing);
+  background: #f4fced;
+  border: 2px dashed var(--accent-color);
+  border-radius: var(--border-radius);
+  margin: 2rem 0;
+  box-shadow: 0 2px 8px #b2dfdb;
+}
+
+.flowchart-title {
+  margin-bottom: 1rem;
+  color: var(--primary-color);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  border: 2px solid var(--accent-color);
+  padding: var(--spacing);
+  border-radius: var(--border-radius);
+  background: #f7fffa;
+  box-shadow: 0 2px 15px var(--shadow-color);
+  margin-top: var(--spacing);
+}
+
+form label, form legend {
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+form input[type="text"],
+form input[type="email"],
+form select,
+form textarea {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid var(--subheading-color);
+  border-radius: var(--border-radius);
+  background: #e8f6ef;
+  margin-bottom: 0.5rem;
+  transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+  outline-offset: 3px;
+  color: var(--text-color);
+}
+
+form input[type="text"]:focus,
+form input[type="email"]:focus,
+form select:focus,
+form textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-color);
+  outline: none;
+  background: #fff;
+}
+
+form input[type="checkbox"],
+form input[type="radio"] {
+  margin-right: 0.75rem;
+  accent-color: var(--accent-color);
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+form button {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  font-size: 1.1rem;
+  padding: 0.85rem 0;
+  border-radius: var(--border-radius);
+  font-weight:
+}
